@@ -1,0 +1,17 @@
+
+
+{% extends 'base.html.twig' %}
+
+{% block title %} Product {% endblock %}
+
+{% block body %}
+    {% include ('navbar.html.twig') %}
+    <div>
+        <h2>{{ comicbook.title }}</h2>
+        <a href="{{ path('product_detail', { 'id': comicbook.id } ) }}"><img src="{{ comicbook.imgURL }}" alt="{{ comicbook.title }}" width="150"></a>
+        <p><strong>Author:</strong> {{ comicbook.author }}</p>
+        <p><strong>Format:</strong> {{ comicbook.format }}</p>
+        <p><strong>Rating:</strong> {{ comicbook.rating }}/5</p>
+        <p>{{ comicbook.description }}</p>
+    </div>
+{% endblock %}

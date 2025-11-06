@@ -1,0 +1,12 @@
+form:
+  password: "Your password"
+  email: "Your Email"
+  submit: "Send"
+  register: 'Register'
+  title: 'title'
+  save: 'save'
+  format: 'Format'
+  description: 'description'
+  author: 'Author'
+  rating: 'Rating'
+  imgURL: 'ImgUrl'

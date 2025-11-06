@@ -1,0 +1,44 @@
+
+
+{% extends 'base.html.twig' %}
+
+{% block title %} Dashboard {% endblock %}
+
+{% block body %}
+
+    {% include ('navbar.html.twig') %}
+
+    <div>
+        <a href="{{ path('product_new') }}">
+            <button type="button">{{ 'add'|trans }}</button>
+        </a>
+
+        <table >
+            <thead>
+            <tr>
+                <th>{{ 'title'|trans }}</th>
+                <th>{{ 'author'|trans }}</th>
+                <th>{{ 'rating'|trans }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for comic in comics  %}
+            <tr>
+                <td>{{ comic.title }}</td>
+                <td>{{ comic.author }}</td>
+                <td>{{ comic.rating }}</td>
+                <td>
+                    <a style="color:dodgerblue;" href="{{ path('product_edit', {'id':comic.id} ) }}">{{ 'edit'|trans }}</a>
+                </td>
+                <td>
+                    <a style="color:red;" href="{{ path('product_delete', {'id':comic.id} ) }}">{{ 'delete'|trans }}</a>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}

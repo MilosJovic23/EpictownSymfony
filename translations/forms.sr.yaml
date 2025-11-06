@@ -1,0 +1,12 @@
+form:
+  password: 'Vaša šifra'
+  email: 'Vaš email'
+  submit: 'Pošalji'
+  register: 'Registracija'
+  title: 'naslov'
+  format: 'Format'
+  description: 'opis'
+  author: 'Autor'
+  rating: 'Ocena'
+  imgURL: 'URL slike'
+  save: 'sačuvaj'

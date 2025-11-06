@@ -1,0 +1,15 @@
+
+
+{{ form_start( form,{ attr: { 'novalidate': 'novalidate'} }) }}
+
+    <div>
+        {{ form_row(form.email) }}
+        {{ form_errors(form.email) }}
+    </div>
+    <div>
+        {{ form_row(form.password) }}
+        {{ form_errors(form.password) }}
+    </div>
+
+
+{{ form_end(form) }}

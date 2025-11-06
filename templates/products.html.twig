@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Product List{% endblock %}
+
+{% block body %}
+
+    {% include ('navbar.html.twig') %}
+    <h1>Product List</h1>
+    <div>
+        {% for comicbook in comics %}
+            <div>
+                <h2>{{ comicbook.title }}</h2>
+                <a href="{{ path('product_detail', { 'id': comicbook.id } ) }}"><img src="{{ comicbook.imgURL }}" alt="{{ comicbook.title }}" width="150"></a>
+                <p><strong>{{ 'author'|trans }}</strong> {{ comicbook.author }}</p>
+                <p><strong>{{ 'format'|trans }}</strong> {{ comicbook.format }}</p>
+                <p><strong>{{ 'rating'|trans }}</strong> {{ comicbook.rating }}/5</p>
+                <p>{{ comicbook.description }}</p>
+            </div>
+        {% else %}
+            <p>No products found.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

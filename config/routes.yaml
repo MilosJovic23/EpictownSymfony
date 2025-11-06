@@ -1,0 +1,13 @@
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+
+app_homepage:
+    path: /{_locale}
+    controller: App\Controller\HomeController::index
+    requirements:
+        _locale: en|sr
+    defaults:
+        _locale: en

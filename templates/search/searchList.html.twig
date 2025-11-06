@@ -1,0 +1,26 @@
+
+
+{% extends 'base.html.twig' %}
+
+{% block title %} Search results {% endblock %}
+
+{% block body %}
+    {% include ('navbar.html.twig') %}
+    <div>
+        {% include('search/search.html.twig') %}
+    </div>
+    <div>
+        {% for comicbook in comicbooks %}
+            <div>
+                <h2>{{ comicbook.title }}</h2>
+                <a href="{{ path('product_detail', { 'id' : comicbook.id } ) }}"><img src="{{ comicbook.imgURL }}" alt="{{ comicbook.title }}" width="150"></a>
+                <p><strong>{{ 'author'|trans }}</strong> {{ comicbook.author }}</p>
+                <p><strong>{{ 'format'|trans }}:</strong> {{ comicbook.format }}</p>
+                <p><strong>{{ 'rating'|trans }}:</strong> {{ comicbook.rating }}</p>
+                <p>{{ comicbook.description }}</p>
+            </div>
+        {% else %}
+            <p>{{ 'searchResults'|trans }}</p>
+        {% endfor %}
+    </div>
+{% endblock %}

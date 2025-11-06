@@ -1,0 +1,12 @@
+
+
+
+<form action="{{ path('product_search') }}" method="GET">
+    <div>
+        <input
+               type="text" placeholder="{{ 'searchPlaceholder'|trans }}"
+               name="search_term"  value="{{ app.request.query.get('search_term') }}"
+        />
+        <button type="submit" class="btn btn-primary">{{ 'search'|trans }}</button>
+    </div>
+</form>
